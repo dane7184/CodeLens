@@ -1,0 +1,78 @@
+# Local stack: PostgreSQL, the Spring Boot API and the Next.js frontend.
+#
+#   cp .env.example .env    # then set POSTGRES_PASSWORD (and optionally an LLM key)
+#   docker compose up --build
+#
+# To run only the database for local development:
+#   docker compose up -d postgres
+
+services:
+  postgres:
+    image: postgres:17-alpine
+    restart: unless-stopped
+    environment:
+      POSTGRES_DB: ${POSTGRES_DB:-codelens}
+      POSTGRES_USER: ${POSTGRES_USER:-codelens}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?Set POSTGRES_PASSWORD in .env}
+    ports:
+      - "127.0.0.1:${POSTGRES_HOST_PORT:-5433}:5432"
+    volumes:
+      - postgres-data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U $${POSTGRES_USER} -d $${POSTGRES_DB}"]
+      interval: 5s
+      timeout: 3s
+      retries: 20
+
+  backend:
+    build:
+      context: ./backend
+    restart: unless-stopped
+    depends_on:
+      postgres:
+        condition: service_healthy
+    environment:
+      DB_URL: jdbc:postgresql://postgres:5432/${POSTGRES_DB:-codelens}
+      DB_USERNAME: ${POSTGRES_USER:-codelens}
+      DB_PASSWORD: ${POSTGRES_PASSWORD:?Set POSTGRES_PASSWORD in .env}
+      JWT_SECRET: ${JWT_SECRET:-}
+      CORS_ALLOWED_ORIGINS: ${CORS_ALLOWED_ORIGINS:-http://localhost:3000}
+      REFRESH_COOKIE_SECURE: ${REFRESH_COOKIE_SECURE:-false}
+      LLM_PROVIDER: ${LLM_PROVIDER:-demo}
+      LLM_API_KEY: ${LLM_API_KEY:-}
+      LLM_MODEL: ${LLM_MODEL:-}
+      LLM_BASE_URL: ${LLM_BASE_URL:-}
+      LLM_MAX_TOKENS: ${LLM_MAX_TOKENS:-32000}
+      LLM_TIMEOUT: ${LLM_TIMEOUT:-120s}
+      LLM_MAX_RETRIES: ${LLM_MAX_RETRIES:-2}
+      LLM_TEMPERATURE: ${LLM_TEMPERATURE:-0.1}
+      LLM_REFUSAL_FALLBACK: ${LLM_REFUSAL_FALLBACK:-true}
+      ANALYSIS_MAX_SOURCE_CHARS: ${ANALYSIS_MAX_SOURCE_CHARS:-50000}
+      ANALYSIS_MAX_SOURCE_LINES: ${ANALYSIS_MAX_SOURCE_LINES:-1500}
+      ANALYSIS_RATE_LIMIT: ${ANALYSIS_RATE_LIMIT:-20}
+      ANALYSIS_RATE_WINDOW: ${ANALYSIS_RATE_WINDOW:-1h}
+      STATIC_ANALYSIS_ENABLED: ${STATIC_ANALYSIS_ENABLED:-true}
+      SEMGREP_EXTRA_CONFIGS: ${SEMGREP_EXTRA_CONFIGS:-}
+    ports:
+      - "127.0.0.1:${BACKEND_HOST_PORT:-8080}:8080"
+    healthcheck:
+      test: ["CMD", "curl", "-fsS", "http://localhost:8080/api/v1/health"]
+      interval: 10s
+      timeout: 5s
+      retries: 12
+      start_period: 40s
+
+  frontend:
+    build:
+      context: ./frontend
+      args:
+        NEXT_PUBLIC_API_URL: ${NEXT_PUBLIC_API_URL:-http://localhost:8080}
+    restart: unless-stopped
+    depends_on:
+      backend:
+        condition: service_healthy
+    ports:
+      - "127.0.0.1:${FRONTEND_HOST_PORT:-3000}:3000"
+
+volumes:
+  postgres-data:

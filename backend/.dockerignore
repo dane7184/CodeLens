@@ -1,0 +1,5 @@
+build
+.gradle
+bin
+out
+tools/eslint/node_modules

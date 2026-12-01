@@ -1,0 +1,1 @@
+Depth: deep. Trace each path through the code, including error paths and edge cases such as empty input, null values, boundaries and concurrent use. Include lower-severity findings when they are well supported, and explain root causes in detail.

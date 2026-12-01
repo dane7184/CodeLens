@@ -1,0 +1,222 @@
+[
+  {
+    "id": "java-null-dereference",
+    "title": "Null pointer dereference",
+    "language": "JAVA",
+    "category": "BUG",
+    "severity": "HIGH",
+    "sourceFile": "java-null-dereference.java",
+    "correctedFile": "java-null-dereference.fixed.java",
+    "expectedIssue": "Map.get returns null for an unknown username, and the result is dereferenced without a null check, which throws NullPointerException.",
+    "expectedStartLine": 13,
+    "expectedEndLine": 14,
+    "expectedDetected": true,
+    "matchRules": {
+      "required": [["null"]],
+      "tolerated": [[["@", "indexof", "malformed", "no @"]]]
+    },
+    "fixChecks": {
+      "mustMatch": ["email\\s*[!=]=\\s*null|Optional|getOrDefault|requireNonNull|containsKey"],
+      "mustNotMatch": []
+    }
+  },
+  {
+    "id": "java-string-equality",
+    "title": "Incorrect equals comparison",
+    "language": "JAVA",
+    "category": "BUG",
+    "severity": "HIGH",
+    "sourceFile": "java-string-equality.java",
+    "correctedFile": "java-string-equality.fixed.java",
+    "expectedIssue": "The role string is compared with ==, which compares object references instead of contents, so an equal string built at runtime does not match.",
+    "expectedStartLine": 4,
+    "expectedEndLine": 4,
+    "expectedDetected": true,
+    "matchRules": {
+      "required": [["==", "equals", "reference", "identity"], ["string", "compar"]],
+      "tolerated": []
+    },
+    "fixChecks": {
+      "mustMatch": ["\\.equals\\(|equalsIgnoreCase\\(|Objects\\.equals\\("],
+      "mustNotMatch": ["role\\s*==\\s*\"", "\"\\s*==\\s*role"]
+    }
+  },
+  {
+    "id": "java-sql-injection",
+    "title": "SQL injection",
+    "language": "JAVA",
+    "category": "SECURITY",
+    "severity": "CRITICAL",
+    "sourceFile": "java-sql-injection.java",
+    "correctedFile": "java-sql-injection.fixed.java",
+    "expectedIssue": "The username is concatenated into the SQL text, so a caller can change the query. It must be bound as a parameter.",
+    "expectedStartLine": 15,
+    "expectedEndLine": 17,
+    "expectedDetected": true,
+    "matchRules": {
+      "required": [["sql", "query"], ["inject", "concatenat", "parameteriz", "prepared"]],
+      "tolerated": []
+    },
+    "fixChecks": {
+      "mustMatch": ["prepareStatement|PreparedStatement", "\\?"],
+      "mustNotMatch": ["\\+\\s*username"]
+    }
+  },
+  {
+    "id": "js-missing-await",
+    "title": "Missing await in asynchronous code",
+    "language": "JAVASCRIPT",
+    "category": "ASYNC",
+    "severity": "HIGH",
+    "sourceFile": "js-missing-await.js",
+    "correctedFile": "js-missing-await.fixed.js",
+    "expectedIssue": "loadUser is async but is called without await, so user is a Promise and user.name is undefined.",
+    "expectedStartLine": 7,
+    "expectedEndLine": 8,
+    "expectedDetected": true,
+    "matchRules": {
+      "required": [["await", "promise"]],
+      "tolerated": [[["response.ok", "status", "error handling", "http error", "non-2xx", "failed request"]]]
+    },
+    "fixChecks": {
+      "mustMatch": ["await\\s+loadUser\\(|loadUser\\([^)]*\\)\\s*\\.then\\("],
+      "mustNotMatch": []
+    }
+  },
+  {
+    "id": "js-array-boundary",
+    "title": "Incorrect array boundary",
+    "language": "JAVASCRIPT",
+    "category": "BUG",
+    "severity": "HIGH",
+    "sourceFile": "js-array-boundary.js",
+    "correctedFile": "js-array-boundary.fixed.js",
+    "expectedIssue": "The loop condition uses <= scores.length, so the last iteration reads one element past the end (undefined) and the total becomes NaN.",
+    "expectedStartLine": 3,
+    "expectedEndLine": 4,
+    "expectedDetected": true,
+    "matchRules": {
+      "required": [["off-by-one", "off by one", "out of bounds", "out-of-bounds", "bound", "<=", "past the end", "beyond", "undefined"]],
+      "tolerated": [[["not an array", "non-numeric", "null or undefined", "input validation"]]]
+    },
+    "fixChecks": {
+      "mustMatch": ["<\\s*scores\\.length|\\bof\\s+scores\\b|scores\\.reduce\\("],
+      "mustNotMatch": ["<=\\s*scores\\.length"]
+    }
+  },
+  {
+    "id": "ts-unsafe-assertion",
+    "title": "Unsafe type assertion",
+    "language": "TYPESCRIPT",
+    "category": "TYPE_SAFETY",
+    "severity": "MEDIUM",
+    "sourceFile": "ts-unsafe-assertion.ts",
+    "correctedFile": "ts-unsafe-assertion.fixed.ts",
+    "expectedIssue": "The result of JSON.parse is asserted to Settings without any runtime validation, so malformed input is treated as valid.",
+    "expectedStartLine": 7,
+    "expectedEndLine": 7,
+    "expectedDetected": true,
+    "matchRules": {
+      "required": [["assert", "cast", " as ", "validat", "unchecked", "type safety", "runtime check"]],
+      "tolerated": [
+        [["json.parse"], ["throw", "exception", "syntaxerror", "try"]],
+        [["divi", "zero", "infinity", "nan"]]
+      ]
+    },
+    "fixChecks": {
+      "mustMatch": ["typeof\\s|z\\.object|safeParse|\\bis\\s+Settings\\b|throw\\s+new"],
+      "mustNotMatch": []
+    }
+  },
+  {
+    "id": "python-mutable-default",
+    "title": "Mutable default argument",
+    "language": "PYTHON",
+    "category": "BUG",
+    "severity": "MEDIUM",
+    "sourceFile": "python-mutable-default.py",
+    "correctedFile": "python-mutable-default.fixed.py",
+    "expectedIssue": "The default list is created once when the function is defined, so every call that omits tags appends to the same shared list.",
+    "expectedStartLine": 1,
+    "expectedEndLine": 2,
+    "expectedDetected": true,
+    "matchRules": {
+      "required": [["default"], ["mutable", "shared", "same list", "persist", "once", "between calls", "across calls"]],
+      "tolerated": []
+    },
+    "fixChecks": {
+      "mustMatch": ["tags\\s*(:\\s*[^=]+)?=\\s*None", "is\\s+None|or\\s+\\[\\]"],
+      "mustNotMatch": ["tags\\s*=\\s*\\[\\s*\\]\\s*\\)"]
+    }
+  },
+  {
+    "id": "python-file-not-closed",
+    "title": "File resource not properly closed",
+    "language": "PYTHON",
+    "category": "RESOURCE_MANAGEMENT",
+    "severity": "MEDIUM",
+    "sourceFile": "python-file-not-closed.py",
+    "correctedFile": "python-file-not-closed.fixed.py",
+    "expectedIssue": "The file is opened without a with statement and never closed, so the handle leaks, especially if iteration raises.",
+    "expectedStartLine": 2,
+    "expectedEndLine": 6,
+    "expectedDetected": true,
+    "matchRules": {
+      "required": [["clos", "leak", "context manager", "with statement", "with open"]],
+      "tolerated": [[["filenotfound", "does not exist", "missing file", "permission", "oserror", "ioerror"]]]
+    },
+    "fixChecks": {
+      "mustMatch": ["with\\s+open\\(|\\.close\\(\\)"],
+      "mustNotMatch": []
+    }
+  },
+  {
+    "id": "java-division-by-zero",
+    "title": "Division by zero",
+    "language": "JAVA",
+    "category": "BUG",
+    "severity": "HIGH",
+    "sourceFile": "java-division-by-zero.java",
+    "correctedFile": "java-division-by-zero.fixed.java",
+    "expectedIssue": "An empty list makes values.size() zero, and the integer division throws ArithmeticException.",
+    "expectedStartLine": 10,
+    "expectedEndLine": 10,
+    "expectedDetected": true,
+    "matchRules": {
+      "required": [["zero", "arithmeticexception", "empty"]],
+      "tolerated": [
+        [["null"]],
+        [["overflow"]],
+        [["truncat", "integer division", "precision", "fraction"]]
+      ]
+    },
+    "fixChecks": {
+      "mustMatch": ["isEmpty\\(\\)|size\\(\\)\\s*[=!]=\\s*0|size\\(\\)\\s*>\\s*0|size\\(\\)\\s*<\\s*1|OptionalDouble|\\.average\\("],
+      "mustNotMatch": []
+    }
+  },
+  {
+    "id": "js-exposed-secret",
+    "title": "Exposed API secret",
+    "language": "JAVASCRIPT",
+    "category": "SECURITY",
+    "severity": "CRITICAL",
+    "sourceFile": "js-exposed-secret.js",
+    "correctedFile": "js-exposed-secret.fixed.js",
+    "expectedIssue": "A live API secret is hardcoded in the source, so anyone with access to the code or the bundle can use it.",
+    "expectedStartLine": 1,
+    "expectedEndLine": 1,
+    "expectedDetected": true,
+    "matchRules": {
+      "required": [["secret", "credential", "api key", "apikey", "token"], ["hardcod", "hard-cod", "hard cod", "expos", "plaintext", "in source", "committed", "embedded", "literal"]],
+      "tolerated": [
+        [["response.ok", "status", "error handling", "http error", "non-2xx", "failed request"]],
+        [["amount", "cardtoken", "input"], ["validat"]]
+      ]
+    },
+    "fixChecks": {
+      "mustMatch": ["process\\.env|import\\.meta\\.env|getSecret|secretManager"],
+      "mustNotMatch": ["live_secret_4f9a8b7c6d5e4f3a2b1c0d9e"]
+    }
+  }
+]

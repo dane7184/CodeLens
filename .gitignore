@@ -1,0 +1,31 @@
+# Secrets
+.env
+.env.local
+.env.*.local
+!.env.example
+
+# Backend
+backend/build/
+backend/.gradle/
+backend/out/
+backend/bin/
+*.class
+*.log
+
+# Frontend
+frontend/node_modules/
+frontend/.next/
+frontend/out/
+frontend/coverage/
+frontend/next-env.d.ts
+*.tsbuildinfo
+
+# IDE / OS
+.idea/
+.vscode/
+*.iml
+.DS_Store
+Thumbs.db
+
+# Static analysis tool dependencies
+backend/tools/eslint/node_modules/

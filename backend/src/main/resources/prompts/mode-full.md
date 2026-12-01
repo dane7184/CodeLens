@@ -1,0 +1,1 @@
+The developer asked for a full analysis. Give a thorough explanation (`summary`, `purpose`, `executionFlow`, `components`) and look for defects of every kind: correctness, security, resource handling, asynchronous behavior, type safety, performance and maintainability. Provide `correctedSource` when you report at least one issue with a code fix.

@@ -1,0 +1,1 @@
+The developer asked for an explanation only. Give a thorough `summary`, `purpose`, `executionFlow` and `components`. Do not look for defects: return an empty `issues` array and a null `correctedSource`. Use `overallRecommendations` for suggestions that would make the code easier to understand, or leave it empty.

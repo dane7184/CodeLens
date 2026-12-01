@@ -1,0 +1,6 @@
+User-agent: *
+Disallow: /dashboard
+Disallow: /analyze
+Disallow: /analyses
+Disallow: /history
+Disallow: /evaluation

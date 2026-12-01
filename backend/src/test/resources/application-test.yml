@@ -1,0 +1,20 @@
+spring:
+  datasource:
+    url: jdbc:h2:mem:codelens;MODE=PostgreSQL;DATABASE_TO_LOWER=TRUE;DEFAULT_NULL_ORDERING=HIGH;DB_CLOSE_DELAY=-1
+    username: sa
+    password:
+    driver-class-name: org.h2.Driver
+  jpa:
+    hibernate:
+      # The schema comes from the real Flyway migrations. Column types are
+      # validated against PostgreSQL at application startup, not against H2.
+      ddl-auto: none
+
+codelens:
+  security:
+    jwt:
+      secret: test-secret-test-secret-test-secret-test-secret
+  llm:
+    provider: demo
+  static-analysis:
+    enabled: false

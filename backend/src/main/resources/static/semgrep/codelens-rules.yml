@@ -1,0 +1,278 @@
+# Semgrep rules bundled with CodeLens.
+#
+# They run offline on every analysis, so results do not depend on the Semgrep
+# registry being reachable. Each rule states the CodeLens severity and category
+# in its metadata. Add registry packs through SEMGREP_EXTRA_CONFIGS.
+rules:
+  # ---------------------------------------------------------------- Java
+  - id: codelens.java.sql-string-concatenation
+    languages: [java]
+    severity: ERROR
+    message: >-
+      SQL statement built by concatenating a value into the query string. If the
+      value can be influenced by a caller this allows SQL injection. Use a
+      parameterized query (PreparedStatement with ? placeholders).
+    metadata:
+      codelens_severity: CRITICAL
+      codelens_category: SECURITY
+      cwe: "CWE-89"
+    patterns:
+      - pattern-either:
+          - pattern: |
+              String $SQL = "$QUERY" + $VALUE;
+          - pattern: |
+              String $SQL = "$QUERY" + $VALUE + ...;
+          - pattern: $STMT.executeQuery("$QUERY" + $VALUE)
+          - pattern: $STMT.executeQuery("$QUERY" + $VALUE + ...)
+          - pattern: $STMT.executeUpdate("$QUERY" + $VALUE)
+          - pattern: $STMT.executeUpdate("$QUERY" + $VALUE + ...)
+          - pattern: $STMT.execute("$QUERY" + $VALUE)
+          - pattern: $STMT.execute("$QUERY" + $VALUE + ...)
+      - metavariable-regex:
+          metavariable: $QUERY
+          regex: (?is)^\s*(select|insert|update|delete)\b.*
+
+  - id: codelens.java.string-reference-comparison
+    languages: [java]
+    severity: WARNING
+    message: >-
+      Strings compared with == or !=, which compares object references rather
+      than contents. Use equals() (or Objects.equals for nullable values).
+    metadata:
+      codelens_severity: HIGH
+      codelens_category: BUG
+      cwe: "CWE-597"
+    pattern-either:
+      - pattern: $X == "..."
+      - pattern: '"..." == $X'
+      - pattern: $X != "..."
+      - pattern: '"..." != $X'
+      - pattern: (String $A) == (String $B)
+      - pattern: (String $A) != (String $B)
+
+  - id: codelens.java.hardcoded-credential
+    languages: [java]
+    severity: ERROR
+    message: >-
+      A credential appears to be hardcoded in source. Anyone with access to the
+      code or the compiled artifact can read it. Load it from configuration or
+      a secret store.
+    metadata:
+      codelens_severity: HIGH
+      codelens_category: SECURITY
+      cwe: "CWE-798"
+    patterns:
+      - pattern-either:
+          - pattern: String $NAME = "$VALUE";
+          - pattern: $TYPE $NAME = "$VALUE";
+      - metavariable-regex:
+          metavariable: $NAME
+          regex: (?i).*(password|passwd|secret|api_?key|apikey|token|private_?key).*
+      - metavariable-regex:
+          metavariable: $VALUE
+          regex: ^.{8,}$
+
+  - id: codelens.java.command-execution
+    languages: [java]
+    severity: WARNING
+    message: >-
+      An operating-system command is built from a non-constant value. If the
+      value comes from a caller this allows command injection. Pass arguments
+      as a list to ProcessBuilder and validate them.
+    metadata:
+      codelens_severity: HIGH
+      codelens_category: SECURITY
+      cwe: "CWE-78"
+    patterns:
+      - pattern-either:
+          - pattern: Runtime.getRuntime().exec($CMD + ...)
+          - pattern: Runtime.getRuntime().exec(... + $CMD)
+      - pattern-not: Runtime.getRuntime().exec("..." + "...")
+
+  # ---------------------------------------------------- JavaScript / TypeScript
+  - id: codelens.js.hardcoded-secret
+    languages: [javascript, typescript]
+    severity: ERROR
+    message: >-
+      A secret appears to be hardcoded in source. Code shipped to a browser or
+      committed to a repository exposes it to anyone who can read it. Load it
+      from the server-side environment instead.
+    metadata:
+      codelens_severity: HIGH
+      codelens_category: SECURITY
+      cwe: "CWE-798"
+    patterns:
+      - pattern-either:
+          - pattern: const $NAME = "$VALUE"
+          - pattern: let $NAME = "$VALUE"
+          - pattern: var $NAME = "$VALUE"
+      - metavariable-regex:
+          metavariable: $NAME
+          regex: (?i).*(password|passwd|secret|api_?key|apikey|token|private_?key).*
+      - metavariable-regex:
+          metavariable: $VALUE
+          regex: ^[A-Za-z0-9_\-\.=+/]{12,}$
+
+  - id: codelens.js.dynamic-code-evaluation
+    languages: [javascript, typescript]
+    severity: ERROR
+    message: >-
+      Code is evaluated from a non-constant string. If any part of the string
+      comes from outside the program this allows arbitrary code execution.
+    metadata:
+      codelens_severity: HIGH
+      codelens_category: SECURITY
+      cwe: "CWE-95"
+    patterns:
+      - pattern-either:
+          - pattern: eval($X)
+          - pattern: new Function(..., $X)
+      - pattern-not: eval("...")
+      - pattern-not: new Function(..., "...")
+
+  - id: codelens.js.sql-string-concatenation
+    languages: [javascript, typescript]
+    severity: ERROR
+    message: >-
+      SQL statement built with string concatenation or a template literal that
+      embeds a value. Use placeholders and pass the values as query parameters.
+    metadata:
+      codelens_severity: CRITICAL
+      codelens_category: SECURITY
+      cwe: "CWE-89"
+    patterns:
+      - pattern-either:
+          - pattern: $DB.query("$QUERY" + $VALUE, ...)
+          - pattern: $DB.query(`$QUERY${$VALUE}...`, ...)
+          - pattern: $DB.execute("$QUERY" + $VALUE, ...)
+          - pattern: $DB.execute(`$QUERY${$VALUE}...`, ...)
+      - metavariable-regex:
+          metavariable: $QUERY
+          regex: (?is)^\s*(select|insert|update|delete)\b.*
+
+  - id: codelens.js.array-index-out-of-bounds-loop
+    languages: [javascript, typescript]
+    severity: WARNING
+    message: >-
+      Loop condition uses <= with the array length, so the last iteration reads
+      one element past the end of the array (undefined). Use < instead.
+    metadata:
+      codelens_severity: HIGH
+      codelens_category: BUG
+      cwe: "CWE-193"
+    pattern-either:
+      - pattern: for (...; $I <= $ARR.length; ...) ...
+      - pattern: while ($I <= $ARR.length) ...
+
+  # -------------------------------------------------------------- Python
+  - id: codelens.python.mutable-default-argument
+    languages: [python]
+    severity: WARNING
+    message: >-
+      A mutable object is used as a default argument. Python evaluates the
+      default once, so every call that omits the argument shares the same
+      object. Use None as the default and create the object inside the function.
+    metadata:
+      codelens_severity: MEDIUM
+      codelens_category: BUG
+    pattern-either:
+      - pattern: |
+          def $F(..., $ARG=[], ...):
+              ...
+      - pattern: |
+          def $F(..., $ARG={}, ...):
+              ...
+      - pattern: |
+          def $F(..., $ARG=set(), ...):
+              ...
+      - pattern: |
+          def $F(..., $ARG=list(), ...):
+              ...
+      - pattern: |
+          def $F(..., $ARG=dict(), ...):
+              ...
+
+  - id: codelens.python.file-opened-without-context-manager
+    languages: [python]
+    severity: WARNING
+    message: >-
+      File opened without a with statement. If an exception is raised before
+      close() runs, or close() is never called, the file handle leaks. Use
+      "with open(...) as f:".
+    metadata:
+      codelens_severity: MEDIUM
+      codelens_category: RESOURCE_MANAGEMENT
+      cwe: "CWE-772"
+    patterns:
+      - pattern: $F = open(...)
+      - pattern-not-inside: |
+          with ...:
+              ...
+
+  - id: codelens.python.dynamic-code-evaluation
+    languages: [python]
+    severity: ERROR
+    message: >-
+      eval() or exec() is called with a non-constant value. If the value comes
+      from outside the program this allows arbitrary code execution.
+    metadata:
+      codelens_severity: HIGH
+      codelens_category: SECURITY
+      cwe: "CWE-95"
+    patterns:
+      - pattern-either:
+          - pattern: eval($X, ...)
+          - pattern: exec($X, ...)
+      - pattern-not: eval("...", ...)
+      - pattern-not: exec("...", ...)
+
+  - id: codelens.python.sql-string-formatting
+    languages: [python]
+    severity: ERROR
+    message: >-
+      SQL statement built with string formatting or concatenation. Pass the
+      values as query parameters so the driver escapes them.
+    metadata:
+      codelens_severity: CRITICAL
+      codelens_category: SECURITY
+      cwe: "CWE-89"
+    pattern-either:
+      - pattern: $CURSOR.execute("..." % ...)
+      - pattern: $CURSOR.execute("...".format(...))
+      - pattern: $CURSOR.execute(f"...{$X}...")
+      - pattern: $CURSOR.execute("..." + $X)
+      - pattern: $CURSOR.execute("..." + $X + ...)
+
+  - id: codelens.python.shell-command-injection
+    languages: [python]
+    severity: ERROR
+    message: >-
+      A command is run through the shell with a non-constant string. If the
+      string includes outside input this allows command injection. Pass the
+      command as a list and leave shell=False.
+    metadata:
+      codelens_severity: HIGH
+      codelens_category: SECURITY
+      cwe: "CWE-78"
+    patterns:
+      - pattern-either:
+          - pattern: subprocess.$FUNC($CMD, ..., shell=True, ...)
+          - pattern: os.system($CMD)
+      - pattern-not: subprocess.$FUNC("...", ..., shell=True, ...)
+      - pattern-not: os.system("...")
+
+  - id: codelens.python.bare-except
+    languages: [python]
+    severity: INFO
+    message: >-
+      A bare except catches every exception, including KeyboardInterrupt and
+      SystemExit, and hides the real error. Catch the specific exceptions you
+      expect.
+    metadata:
+      codelens_severity: LOW
+      codelens_category: CODE_QUALITY
+    pattern: |
+      try:
+          ...
+      except:
+          ...
