@@ -53,13 +53,13 @@ export function AnalysisResults({ analysis, onShowLines }: AnalysisResultsProps)
             <TabsTrigger value="explanation">Code explanation</TabsTrigger>
             <TabsTrigger value="issues">
               Detected issues
-              <span className="rounded-full bg-muted px-1.5 text-[11px] tabular-nums">
+              <span className="rounded-full bg-muted px-1.5 text-[12px] tabular-nums">
                 {analysis.issues.length}
               </span>
             </TabsTrigger>
             <TabsTrigger value="fixes">
               Suggested fixes
-              <span className="rounded-full bg-muted px-1.5 text-[11px] tabular-nums">{fixCount}</span>
+              <span className="rounded-full bg-muted px-1.5 text-[12px] tabular-nums">{fixCount}</span>
             </TabsTrigger>
             <TabsTrigger value="corrected">Corrected code</TabsTrigger>
           </TabsList>

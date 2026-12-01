@@ -5,7 +5,7 @@ import type { AnalysisDetail } from "@/lib/api/types";
 
 function Block({ title, children }: { title: string; children: React.ReactNode }) {
   return (
-    <section className="rounded-lg border bg-card p-4">
+    <section className="rounded-xl border bg-card p-4">
       <h3 className="text-sm font-medium">{title}</h3>
       <div className="mt-3">{children}</div>
     </section>
@@ -62,7 +62,7 @@ export function ExplanationTab({ analysis }: { analysis: AnalysisDetail }) {
           <dl className="grid gap-3">
             {explanation.components.map((component) => (
               <div key={component.name} className="grid gap-1 sm:grid-cols-[minmax(0,14rem)_1fr] sm:gap-4">
-                <dt className="font-mono text-[13px] break-words text-primary">{component.name}</dt>
+                <dt className="font-mono text-[14px] break-words text-primary">{component.name}</dt>
                 <dd className="text-sm leading-relaxed">{component.description}</dd>
               </div>
             ))}

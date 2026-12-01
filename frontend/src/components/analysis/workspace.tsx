@@ -161,7 +161,7 @@ export function Workspace() {
       />
 
       <div className="grid gap-4 lg:grid-cols-[minmax(0,1fr)_20rem]">
-        <section className="flex min-w-0 flex-col overflow-hidden rounded-lg border bg-card" aria-label="Source code">
+        <section className="flex min-w-0 flex-col overflow-hidden rounded-xl border bg-card" aria-label="Source code">
           <div className="flex flex-wrap items-center justify-between gap-2 border-b px-3 py-2">
             <div className="flex min-w-0 items-center gap-2 text-sm text-muted-foreground">
               <FileCode2 className="size-4 shrink-0" aria-hidden="true" />
@@ -238,7 +238,7 @@ export function Workspace() {
           </div>
         </section>
 
-        <aside className="rounded-lg border bg-card p-4" aria-label="Analysis configuration">
+        <aside className="rounded-xl border bg-card p-4" aria-label="Analysis configuration">
           <ConfigPanel
             language={language}
             mode={mode}

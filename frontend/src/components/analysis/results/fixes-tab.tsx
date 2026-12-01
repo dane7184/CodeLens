@@ -35,7 +35,7 @@ export function FixesTab({ analysis, onShowLines }: FixesTabProps) {
         Suggestions only. Nothing here has been applied to your code or executed.
       </p>
       {fixes.map((issue) => (
-        <article key={issue.id} className="rounded-lg border bg-card p-4">
+        <article key={issue.id} className="rounded-xl border bg-card p-4">
           <div className="flex flex-wrap items-center gap-2">
             <h3 className="mr-1 font-medium">{issue.title}</h3>
             <SeverityBadge severity={issue.severity} />
@@ -44,13 +44,13 @@ export function FixesTab({ analysis, onShowLines }: FixesTabProps) {
               <button
                 type="button"
                 onClick={() => onShowLines(issue.startLine as number, issue.endLine ?? (issue.startLine as number))}
-                className="inline-flex h-5 items-center gap-1 rounded-full border px-2 font-mono text-[11px] text-muted-foreground outline-none hover:bg-muted hover:text-foreground focus-visible:ring-2 focus-visible:ring-ring"
+                className="inline-flex h-5 items-center gap-1 rounded-full border px-2 font-mono text-[12px] text-muted-foreground outline-none hover:bg-muted hover:text-foreground focus-visible:ring-2 focus-visible:ring-ring"
               >
                 <Crosshair className="size-3" aria-hidden="true" />
                 {formatLineRange(issue.startLine, issue.endLine)}
               </button>
             ) : (
-              <span className="font-mono text-[11px] text-muted-foreground">
+              <span className="font-mono text-[12px] text-muted-foreground">
                 {formatLineRange(issue.startLine, issue.endLine)}
               </span>
             )}

@@ -49,7 +49,7 @@ export function DatasetList() {
         const open = openId === dataset.id;
         const panelId = `dataset-${dataset.id}`;
         return (
-          <li key={dataset.id} className="rounded-lg border bg-card">
+          <li key={dataset.id} className="rounded-xl border bg-card">
             <button
               type="button"
               aria-expanded={open}

@@ -6,7 +6,7 @@ import { formatPercent } from "@/lib/format";
 import { cn } from "@/lib/utils";
 
 const pill =
-  "inline-flex h-5 shrink-0 items-center gap-1 rounded-full border px-2 text-[11px] font-medium whitespace-nowrap";
+  "inline-flex h-[22px] shrink-0 items-center gap-1 rounded-full border px-2.5text-[12px] font-medium whitespace-nowrap";
 
 /** One place for severity colors, so every badge, marker and chart agrees. */
 export const SEVERITY_STYLES: Record<Severity, { badge: string; dot: string; text: string }> = {

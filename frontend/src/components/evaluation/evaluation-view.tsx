@@ -40,7 +40,7 @@ function MetricTile({
   tone?: string;
 }) {
   return (
-    <div className="rounded-lg border bg-card p-4">
+    <div className="rounded-xl border bg-card p-4">
       <p className="text-sm text-muted-foreground">{label}</p>
       <p className={cn("mt-1.5 text-2xl font-semibold tracking-tight tabular-nums", tone)}>{value}</p>
       {detail && <p className="mt-1 text-xs text-muted-foreground tabular-nums">{detail}</p>}
@@ -83,7 +83,7 @@ function RunResults({ run }: { run: EvaluationRun }) {
       )}
 
       {running && (
-        <section className="rounded-lg border bg-card p-4" aria-live="polite">
+        <section className="rounded-xl border bg-card p-4" aria-live="polite">
           <div className="flex items-center justify-between gap-3 text-sm">
             <span className="inline-flex items-center gap-2 font-medium">
               <Loader2 className="size-4 animate-spin text-primary" aria-hidden="true" />
@@ -129,7 +129,7 @@ function RunResults({ run }: { run: EvaluationRun }) {
         />
       </div>
 
-      <section className="rounded-lg border bg-card p-4">
+      <section className="rounded-xl border bg-card p-4">
         <h2 className="text-sm font-medium">Outcome by test case</h2>
         <p className="mt-0.5 text-xs text-muted-foreground">
           {modelLabel(run)}
@@ -140,7 +140,7 @@ function RunResults({ run }: { run: EvaluationRun }) {
         </div>
       </section>
 
-      <section className="overflow-hidden rounded-lg border bg-card">
+      <section className="overflow-hidden rounded-xl border bg-card">
         <h2 className="border-b px-4 py-3 text-sm font-medium">Results by test case</h2>
         {cases.length === 0 ? (
           <p className="p-6 text-center text-sm text-muted-foreground">
@@ -288,7 +288,7 @@ export function EvaluationView() {
                 <RunResults run={run.data} />
               )}
 
-              <section className="rounded-lg border bg-card p-4">
+              <section className="rounded-xl border bg-card p-4">
                 <h2 className="text-sm font-medium">Metrics across runs</h2>
                 <p className="mt-0.5 text-xs text-muted-foreground">
                   Completed runs, oldest to newest. Runs made with different models are not directly
@@ -307,7 +307,7 @@ export function EvaluationView() {
         </TabsContent>
 
         <TabsContent value="method" className="pt-2">
-          <div className="grid max-w-3xl gap-5 rounded-lg border bg-card p-5 text-sm leading-relaxed">
+          <div className="grid max-w-3xl gap-5 rounded-xl border bg-card p-5 text-sm leading-relaxed">
             <div>
               <h2 className="font-medium">What a run does</h2>
               <p className="mt-1.5 text-muted-foreground">
@@ -344,7 +344,7 @@ export function EvaluationView() {
             </div>
             <div>
               <h2 className="font-medium">Metrics</h2>
-              <dl className="mt-1.5 grid gap-1 font-mono text-[13px] text-muted-foreground">
+              <dl className="mt-1.5 grid gap-1 font-mono text-[14px] text-muted-foreground">
                 <div>Detection rate = TP / (TP + FN)</div>
                 <div>Precision = TP / (TP + FP)</div>
                 <div>F1 = 2 × Precision × Recall / (Precision + Recall)</div>

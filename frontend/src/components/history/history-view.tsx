@@ -134,7 +134,7 @@ export function HistoryView() {
 
       <form
         role="search"
-        className="grid gap-3 rounded-lg border bg-card p-3 sm:grid-cols-2 lg:grid-cols-[minmax(0,1fr)_11rem_10rem_10rem_auto] lg:items-end"
+        className="grid gap-3 rounded-xl border bg-card p-3 sm:grid-cols-2 lg:grid-cols-[minmax(0,1fr)_11rem_10rem_10rem_auto] lg:items-end"
         onSubmit={(event) => event.preventDefault()}
       >
         <div className="grid gap-1.5">
@@ -210,7 +210,7 @@ export function HistoryView() {
         {invalidRange ? null : query.isPending ? (
           <ul className="grid gap-2" aria-label="Loading analyses">
             {Array.from({ length: 5 }, (_, index) => (
-              <li key={index} className="rounded-lg border bg-card p-4">
+              <li key={index} className="rounded-xl border bg-card p-4">
                 <Skeleton className="h-4 w-1/3" />
                 <Skeleton className="mt-3 h-3 w-2/3" />
               </li>
@@ -256,7 +256,7 @@ export function HistoryView() {
               {data.items.map((analysis) => (
                 <li
                   key={analysis.id}
-                  className="group relative flex items-start gap-3 rounded-lg border bg-card p-4 transition-colors focus-within:border-ring hover:border-foreground/20"
+                  className="group relative flex items-start gap-3 rounded-xl border bg-card p-4 transition-colors focus-within:border-ring hover:border-foreground/20"
                 >
                   <div className="min-w-0 flex-1">
                     <div className="flex flex-wrap items-baseline gap-x-3 gap-y-1">

@@ -37,8 +37,8 @@ const defineTheme: BeforeMount = (monaco) => {
 };
 
 const baseOptions = {
-  fontSize: 13,
-  lineHeight: 20,
+  fontSize: 14.5,
+  lineHeight: 23,
   fontFamily: "var(--font-geist-mono), ui-monospace, SFMono-Regular, Menlo, monospace",
   minimap: { enabled: false },
   scrollBeyondLastLine: false,

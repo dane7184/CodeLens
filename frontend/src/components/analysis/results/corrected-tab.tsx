@@ -60,7 +60,7 @@ export function CorrectedTab({ analysis }: { analysis: AnalysisDetail }) {
         </div>
       </div>
 
-      <div className="overflow-hidden rounded-lg border bg-card">
+      <div className="overflow-hidden rounded-xl border bg-card">
         {sideBySide && (
           <div className="grid grid-cols-2 border-b text-xs text-muted-foreground" aria-hidden="true">
             <span className="px-4 py-2">Original</span>
@@ -78,7 +78,7 @@ export function CorrectedTab({ analysis }: { analysis: AnalysisDetail }) {
       </div>
 
       {changes.length > 0 && (
-        <section className="rounded-lg border bg-card p-4">
+        <section className="rounded-xl border bg-card p-4">
           <h3 className="text-sm font-medium">What changed and why</h3>
           <ul className="mt-3 grid gap-3">
             {changes.map((issue) => (

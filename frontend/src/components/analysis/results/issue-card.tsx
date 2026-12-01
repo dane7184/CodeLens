@@ -39,7 +39,7 @@ export function IssueCard({ issue, defaultOpen = false, onShowLines }: IssueCard
     issue.rootCause || issue.impact || issue.suggestedFix || issue.correctedCode || issue.ruleId;
 
   return (
-    <article className="rounded-lg border bg-card">
+    <article className="rounded-xl border bg-card">
       <div className="p-4">
         <div className="flex items-start justify-between gap-3">
           <h3 className="font-medium leading-snug">{issue.title}</h3>
@@ -66,13 +66,13 @@ export function IssueCard({ issue, defaultOpen = false, onShowLines }: IssueCard
             <button
               type="button"
               onClick={() => onShowLines(issue.startLine as number, issue.endLine ?? (issue.startLine as number))}
-              className="inline-flex h-5 items-center gap-1 rounded-full border px-2 font-mono text-[11px] text-muted-foreground outline-none hover:bg-muted hover:text-foreground focus-visible:ring-2 focus-visible:ring-ring"
+              className="inline-flex h-5 items-center gap-1 rounded-full border px-2 font-mono text-[12px] text-muted-foreground outline-none hover:bg-muted hover:text-foreground focus-visible:ring-2 focus-visible:ring-ring"
             >
               <Crosshair className="size-3" aria-hidden="true" />
               {location}
             </button>
           ) : (
-            <span className="inline-flex h-5 items-center rounded-full border px-2 font-mono text-[11px] text-muted-foreground">
+            <span className="inline-flex h-5 items-center rounded-full border px-2 font-mono text-[12px] text-muted-foreground">
               {location}
             </span>
           )}

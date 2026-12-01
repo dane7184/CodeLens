@@ -22,9 +22,9 @@ const RECENT_FILTERS = { page: 0, size: 5 } as const;
 
 function StatTile({ label, value, tone }: { label: string; value: number; tone?: string }) {
   return (
-    <div className="rounded-lg border bg-card p-4">
+    <div className="rounded-xl border bg-card p-5">
       <p className="text-sm text-muted-foreground">{label}</p>
-      <p className={cn("mt-1.5 text-3xl font-semibold tracking-tight tabular-nums", value > 0 && tone)}>
+      <p className={cn("mt-2 text-3xl font-semibold tracking-tight tabular-nums", value > 0 && tone)}>
         {value.toLocaleString()}
       </p>
     </div>
@@ -45,11 +45,11 @@ function Panel({
   className?: string;
 }) {
   return (
-    <section className={cn("rounded-lg border bg-card p-4", className)}>
+    <section className={cn("rounded-xl border bg-card p-5", className)}>
       <div className="flex items-start justify-between gap-3">
         <div>
-          <h2 className="text-sm font-medium">{title}</h2>
-          {description && <p className="mt-0.5 text-xs text-muted-foreground">{description}</p>}
+          <h2 className="text-base font-semibold tracking-tight">{title}</h2>
+          {description && <p className="mt-0.5 text-sm text-muted-foreground">{description}</p>}
         </div>
         {action}
       </div>
@@ -69,7 +69,7 @@ function BarList({ rows }: { rows: { key: string; label: string; count: number; 
             <span>{row.label}</span>
             <span className="tabular-nums text-muted-foreground">{row.count.toLocaleString()}</span>
           </div>
-          <div className="mt-1.5 h-1.5 rounded-full bg-muted" aria-hidden="true">
+          <div className="mt-2 h-2 rounded-full bg-muted" aria-hidden="true">
             <div
               className={cn("h-full rounded-full", row.barClass)}
               style={{ width: row.count === 0 ? 0 : `${Math.max(2, (row.count / max) * 100)}%` }}

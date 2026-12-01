@@ -104,7 +104,7 @@ export function CopyButton({
 export function CodeBlock({ code, className }: { code: string; className?: string }) {
   return (
     <div className={cn("group/code relative", className)}>
-      <pre className="overflow-x-auto rounded-md border bg-background/60 p-3 font-mono text-[12.5px] leading-5">
+      <pre className="overflow-x-auto rounded-md border bg-background/60 p-3 font-mono text-[13.5px] leading-5">
         <code>{code}</code>
       </pre>
       <CopyButton

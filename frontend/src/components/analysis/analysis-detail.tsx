@@ -128,7 +128,7 @@ export function AnalysisDetail({ params }: { params: Promise<{ id: string }> }) 
         </div>
       </div>
 
-      <section ref={sourceRef} className="scroll-mt-20 overflow-hidden rounded-lg border bg-card" aria-label="Submitted code">
+      <section ref={sourceRef} className="scroll-mt-20 overflow-hidden rounded-xl border bg-card" aria-label="Submitted code">
         <div className="flex items-center justify-between gap-2 border-b px-3 py-2">
           <h2 className="text-sm font-medium">Submitted code</h2>
           <CopyButton text={analysis.sourceCode} size="xs" variant="ghost" label="Copy original" />

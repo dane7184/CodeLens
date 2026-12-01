@@ -28,7 +28,7 @@ function Panel({
   className?: string;
 }) {
   return (
-    <section className={cn("rounded-lg border bg-card p-4", className)}>
+    <section className={cn("rounded-xl border bg-card p-4", className)}>
       <div className="flex items-center justify-between gap-2">
         <h3 className="text-sm font-medium">{title}</h3>
         {action}
@@ -111,7 +111,7 @@ export function OverviewTab({ analysis, onOpenTab }: OverviewTabProps) {
                   >
                     {count}
                   </dd>
-                  <dt className="text-[11px] text-muted-foreground">{SEVERITY_LABELS[severity]}</dt>
+                  <dt className="text-[12px] text-muted-foreground">{SEVERITY_LABELS[severity]}</dt>
                 </div>
               );
             })}

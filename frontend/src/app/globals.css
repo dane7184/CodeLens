@@ -56,6 +56,22 @@
 }
 
 /*
+ * Type scale, one step larger than Tailwind's default at every size. Line
+ * heights are ratios in the default theme, so they scale with these.
+ */
+@theme {
+  --text-xs: 0.8125rem;
+  --text-sm: 0.9375rem;
+  --text-base: 1.0625rem;
+  --text-lg: 1.1875rem;
+  --text-xl: 1.375rem;
+  --text-2xl: 1.625rem;
+  --text-3xl: 2rem;
+  --text-4xl: 2.5rem;
+  --text-5xl: 3.25rem;
+}
+
+/*
  * CodeLens design tokens. The product is dark-first: the same values are used
  * for :root and .dark so shadcn's dark: variants resolve consistently.
  */
@@ -115,7 +131,7 @@
     @apply border-border outline-ring/50;
   }
   body {
-    @apply bg-background text-foreground;
+    @apply bg-background text-base text-foreground;
   }
   html {
     @apply font-sans;

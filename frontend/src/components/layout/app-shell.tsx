@@ -14,7 +14,7 @@ import { cn } from "@/lib/utils";
 
 function NavLinks({ pathname, onNavigate }: { pathname: string; onNavigate?: () => void }) {
   return (
-    <nav aria-label="Main" className="grid gap-0.5">
+    <nav aria-label="Main" className="grid gap-1">
       {NAV_ITEMS.map((item) => {
         const active = isActive(item, pathname);
         return (
@@ -24,13 +24,13 @@ function NavLinks({ pathname, onNavigate }: { pathname: string; onNavigate?: () 
             onClick={onNavigate}
             aria-current={active ? "page" : undefined}
             className={cn(
-              "flex items-center gap-2.5 rounded-md px-2.5 py-2 text-sm transition-colors outline-none focus-visible:ring-2 focus-visible:ring-ring",
+              "flex items-center gap-3 rounded-lg px-3 py-2.5 text-sm transition-colors outline-none focus-visible:ring-2 focus-visible:ring-ring",
               active
                 ? "bg-sidebar-accent font-medium text-sidebar-accent-foreground"
                 : "text-muted-foreground hover:bg-sidebar-accent/60 hover:text-foreground",
             )}
           >
-            <item.icon className={cn("size-4", active && "text-primary")} aria-hidden="true" />
+            <item.icon className={cn("size-[18px]", active && "text-primary")} aria-hidden="true" />
             {item.label}
           </Link>
         );
@@ -70,7 +70,7 @@ export function AppShell({ children }: { children: React.ReactNode }) {
   }
 
   const account = (
-    <div className="flex items-center justify-between gap-2 border-t px-3 py-3">
+    <div className="flex items-center justify-between gap-2 border-t px-4 py-3.5">
       <div className="min-w-0">
         <p className="truncate text-sm font-medium">{user.username}</p>
         <p className="truncate text-xs text-muted-foreground">{user.email}</p>
@@ -88,11 +88,11 @@ export function AppShell({ children }: { children: React.ReactNode }) {
 
   return (
     <div className="flex min-h-0 flex-1">
-      <aside className="sticky top-0 hidden h-dvh w-56 shrink-0 flex-col border-r bg-sidebar md:flex">
-        <Link href="/dashboard" className="flex h-14 items-center px-4" aria-label="CodeLens dashboard">
+      <aside className="sticky top-0 hidden h-dvh w-64 shrink-0 flex-col border-r bg-sidebar md:flex">
+        <Link href="/dashboard" className="flex h-16 items-center px-5 text-lg" aria-label="CodeLens dashboard">
           <Logo />
         </Link>
-        <div className="flex-1 overflow-y-auto px-2 py-2">
+        <div className="flex-1 overflow-y-auto px-3 py-2">
           <NavLinks pathname={pathname} />
         </div>
         {account}

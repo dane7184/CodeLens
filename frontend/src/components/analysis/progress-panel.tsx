@@ -19,7 +19,7 @@ export function ProgressPanel({ analysis }: { analysis: Pick<AnalysisDetail, "st
   const current = steps[currentIndex];
 
   return (
-    <section className="rounded-lg border bg-card p-5" aria-labelledby="progress-title">
+    <section className="rounded-xl border bg-card p-5" aria-labelledby="progress-title">
       <div className="flex items-center gap-2.5">
         <Loader2 className="size-4 animate-spin text-primary" aria-hidden="true" />
         <h2 id="progress-title" className="font-medium">

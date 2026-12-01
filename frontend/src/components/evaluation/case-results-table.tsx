@@ -34,7 +34,7 @@ const CLASSIFICATION: Record<FindingClassification, { label: string; className: 
 function OutcomeBadge({ outcome }: { outcome: CaseOutcome }) {
   const { label, className, icon: Icon } = OUTCOME[outcome];
   return (
-    <span className={cn("inline-flex h-5 items-center gap-1 rounded-full border px-2 text-[11px] font-medium whitespace-nowrap", className)}>
+    <span className={cn("inline-flex h-5 items-center gap-1 rounded-full border px-2 text-[12px] font-medium whitespace-nowrap", className)}>
       <Icon className="size-3" aria-hidden="true" />
       {label}
     </span>
